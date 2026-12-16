@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import * as authController from '../controllers/auth.controller';
+import { authenticate } from '../middlewares/auth.middleware';
 import { validate } from '../middlewares/validate.middleware';
 import { loginSchema, registerSchema } from '../validators/auth.schemas';
 
@@ -18,6 +19,7 @@ export function createAuthRouter(maxAttempts: number) {
 
   router.post('/register', limiter, validate(registerSchema), authController.register);
   router.post('/login', limiter, validate(loginSchema), authController.login);
+  router.get('/me', authenticate, authController.me);
 
   return router;
 }
