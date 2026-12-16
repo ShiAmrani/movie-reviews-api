@@ -18,4 +18,25 @@ describe('loadConfig', () => {
   it('falls back to the default port when PORT is not a number', () => {
     expect(loadConfig({ PORT: 'abc' }).port).toBe(3000);
   });
+
+  it('reads the JWT settings and the admin account', () => {
+    const config = loadConfig({
+      JWT_SECRET: 'my-secret',
+      JWT_EXPIRES_IN: '2h',
+      ADMIN_USERNAME: 'boss',
+      ADMIN_EMAIL: ' Boss@Test.com ',
+      ADMIN_PASSWORD: 'secret1',
+    });
+
+    expect(config.jwtSecret).toBe('my-secret');
+    expect(config.jwtExpiresIn).toBe('2h');
+    expect(config.admin).toEqual({ username: 'boss', email: 'boss@test.com', password: 'secret1' });
+  });
+
+  it('generates a random JWT secret when none is set', () => {
+    const first = loadConfig({}).jwtSecret;
+
+    expect(first).toHaveLength(64);
+    expect(loadConfig({}).jwtSecret).not.toBe(first);
+  });
 });
