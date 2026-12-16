@@ -2,6 +2,7 @@ import express from 'express';
 import { config } from './config/env';
 import { errorHandler, notFoundHandler } from './middlewares/error.middleware';
 import { createAuthRouter } from './routes/auth.routes';
+import userRoutes from './routes/user.routes';
 
 export function createApp({ authRateLimit } = { authRateLimit: config.authRateLimit }) {
   const app = express();
@@ -13,6 +14,7 @@ export function createApp({ authRateLimit } = { authRateLimit: config.authRateLi
   });
 
   app.use('/api/auth', createAuthRouter(authRateLimit));
+  app.use('/api/users', userRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);
