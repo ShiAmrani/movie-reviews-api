@@ -13,6 +13,7 @@ async function main() {
 
   createApp().listen(config.port, () => {
     console.log(`Server listening on http://localhost:${config.port}`);
+    console.log(`API documentation: http://localhost:${config.port}/api-docs`);
   });
 }
 
