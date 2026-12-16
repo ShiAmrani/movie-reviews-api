@@ -1,7 +1,9 @@
 import express from 'express';
+import { config } from './config/env';
 import { errorHandler, notFoundHandler } from './middlewares/error.middleware';
+import { createAuthRouter } from './routes/auth.routes';
 
-export function createApp() {
+export function createApp({ authRateLimit } = { authRateLimit: config.authRateLimit }) {
   const app = express();
 
   app.use(express.json({ limit: '100kb' }));
@@ -9,6 +11,8 @@ export function createApp() {
   app.get('/health', (_req, res) => {
     res.json({ status: 'ok' });
   });
+
+  app.use('/api/auth', createAuthRouter(authRateLimit));
 
   app.use(notFoundHandler);
   app.use(errorHandler);
